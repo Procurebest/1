@@ -96,10 +96,8 @@ async function home(c) {
     <span class="eyebrow" data-typewriter="${s["tagline_" + lang]}">${s["tagline_" + lang]}</span>
     <h1>${s["hero_title_" + lang]}</h1>
     <p class="lead">${s["hero_subtitle_" + lang]}</p>
-    <div class="row">
-      <a class="btn btn-primary btn-lg" href="${c.p("/calculators")}">${c.t("home.cta_calculators")}</a>
-      <a class="btn btn-secondary btn-lg" href="${c.p("/library")}">${c.t("home.cta_library")}</a>
-      <a class="btn btn-secondary btn-lg" href="${c.p("/career")}">${c.L("Career Goal", "ক্যারিয়ার গোল")}</a>
+    <div class="cta-career-wrap">
+      <a class="cta-career" href="${c.p("/career")}"><span class="cta-career-inner">${c.L("ProcureBest Career Hub", "ProcureBest ক্যারিয়ার হাব")}</span></a>
     </div>
     ${heroArt(c)}
   </div>

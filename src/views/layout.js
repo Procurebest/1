@@ -7,7 +7,7 @@ import { tr } from "../../public/js/calc/defs.js";
 import { all } from "../lib/db.js";
 import { careerOff } from "../lib/career.js";
 
-export const ASSET_V = "12";
+export const ASSET_V = "15";
 const asset = (p) => `${p}?v=${ASSET_V}`;
 export const LIB_TYPES = ["book", "pdf", "excel", "doc", "cv", "other"];
 
@@ -184,6 +184,7 @@ ${noindex ? "" : welcomePopup(c, s)}
 <script type="application/json" id="pb-config">${jsonScript(gateCfg)}</script>
 <script src="${asset("/js/app.js")}" defer></script>
 <script src="${asset("/js/extras.js")}" defer></script>
+<script src="${asset("/js/fx.js")}" defer></script>
 ${scripts.map((src) => src.endsWith(".mjs") || src.includes("/calc/") || src.includes("/career/") ? html`<script type="module" src="${asset(src)}"></script>` : html`<script src="${asset(src)}" defer></script>`)}
 </body>
 </html>`;

@@ -256,3 +256,64 @@ html[lang="bn"] .lib-card .lib-sum::after { content: "প্রিভিউ দ�
 .lib-badge svg { width: 14px; height: 14px; }
 .lib-tags .tag.outline { display: none; }
 @media (max-width: 640px) { .lib-badge { top: 6px; left: 6px; font-size: 11px; padding: 3px 8px; } }
+
+/* ===================================================================== v11: Career Hub pill, cursor glow, hero word reveal */
+/* ---------- home hero: black pill button with a slowly rotating pastel border */
+@property --cta-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cta-career-wrap { display: flex; justify-content: center; margin: 0 0 26px; }
+.cta-career {
+  position: relative; isolation: isolate;
+  display: inline-flex; padding: 2px; border-radius: 999px; text-decoration: none;
+  background: conic-gradient(from var(--cta-angle), #8fe9ff, #ffb8dc, #ffd2b8, #c8b9ff, #8fe9ff);
+  box-shadow: 0 6px 22px rgba(143, 233, 255, .22), 0 6px 34px rgba(255, 184, 220, .18);
+  animation: cta-spin 10s linear infinite; /* slow, steady rotation of the border */
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1), box-shadow .7s cubic-bezier(.22, 1, .36, 1);
+}
+/* hover: a gentle lift and a little more glow, no jump */
+.cta-career:hover, .cta-career:focus-visible {
+  transform: scale(1.03);
+  box-shadow: 0 10px 30px rgba(143, 233, 255, .32), 0 10px 42px rgba(255, 184, 220, .28);
+}
+.cta-career:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+/* soft pastel glow that slowly breathes behind the pill: opacity only, no scaling */
+.cta-career::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, #8fe9ff, #ffb8dc, #c8b9ff);
+  filter: blur(14px);
+  animation: cta-breathe 5s ease-in-out infinite;
+}
+@keyframes cta-breathe { 0%, 100% { opacity: .28; } 50% { opacity: .5; } }
+.cta-career-inner {
+  display: inline-flex; align-items: center; padding: 14px 32px; border-radius: 999px;
+  background: #000; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap;
+}
+html[lang="bn"] .cta-career-inner { font-family: var(--font-bn); }
+@keyframes cta-spin { to { --cta-angle: 360deg; } }
+@media (max-width: 640px) { .cta-career-inner { padding: 12px 24px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .cta-career { animation: none; } .cta-career::after { animation: none; opacity: .35; } }
+
+/* ---------- home hero: headline words rise in one after another (only when JS runs) */
+.js-anim .hero h1 .wd {
+  display: inline-block; opacity: 0; transform: translateY(10px); filter: blur(4px);
+  animation: wd-in 1.2s cubic-bezier(.22, 1, .36, 1) forwards;
+  animation-delay: calc(var(--i) * 80ms + 120ms);
+}
+@keyframes wd-in { to { opacity: 1; transform: none; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { .js-anim .hero h1 .wd { animation: none; opacity: 1; transform: none; filter: none; } }
+
+/* ---------- scroll reveal: block fades up 16px over 1.2s after a 0.15s pause, once, when it enters the screen */
+.js-anim .reveal { opacity: 0; transform: translateY(16px); }
+.js-anim .reveal.reveal-in {
+  opacity: 1; transform: none;
+  transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1) .15s, transform 1.2s cubic-bezier(.22, 1, .36, 1) .15s;
+}
+@media (prefers-reduced-motion: reduce) { .js-anim .reveal, .js-anim .reveal.reveal-in { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- cursor glow: soft pastel spotlight that follows the pointer (never blocks clicks) */
+.cursor-glow {
+  position: fixed; left: 0; top: 0; width: 620px; height: 620px; margin: -310px 0 0 -310px;
+  border-radius: 50%; pointer-events: none; z-index: 9990; opacity: 0; transition: opacity .4s ease; will-change: transform;
+  background: radial-gradient(circle, rgba(143, 233, 255, .22) 0%, rgba(255, 184, 220, .14) 35%, rgba(200, 185, 255, .08) 55%, transparent 70%);
+}
+.cursor-glow.on { opacity: 1; }
+@media (hover: none) { .cursor-glow { display: none; } }
