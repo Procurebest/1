@@ -57,8 +57,7 @@ function heroArt(c) {
       <text x="52" y="${y + 4.5}" class="ha-t">${label}</text></g>`)}
     <circle cx="490" cy="160" r="54" class="ha-ring"/>
     <circle cx="490" cy="160" r="38" fill="#000"/>
-    <g class="ha-gear"><circle cx="490" cy="160" r="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="6 4.5"/></g>
-    <circle cx="490" cy="160" r="5" fill="#fff"/>
+    <image href="/img/mark-white.svg" x="473" y="143" width="34" height="34" class="ha-mark"/>
     <rect x="640" y="98" width="300" height="124" rx="18" class="ha-card"/>
     ${results.map(([label, value, note], i) => html`<g class="ha-res" style="animation-delay:${i * 3}s">
       <text x="664" y="132" class="ha-t ha-label">${label}</text>

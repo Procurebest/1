@@ -309,11 +309,19 @@ html[lang="bn"] .cta-career-inner { font-family: var(--font-bn); }
 }
 @media (prefers-reduced-motion: reduce) { .js-anim .reveal, .js-anim .reveal.reveal-in { opacity: 1; transform: none; transition: none; } }
 
-/* ---------- cursor glow: soft pastel spotlight that follows the pointer (never blocks clicks) */
-.cursor-glow {
-  position: fixed; left: 0; top: 0; width: 620px; height: 620px; margin: -310px 0 0 -310px;
-  border-radius: 50%; pointer-events: none; z-index: 9990; opacity: 0; transition: opacity .4s ease; will-change: transform;
-  background: radial-gradient(circle, rgba(143, 233, 255, .22) 0%, rgba(255, 184, 220, .14) 35%, rgba(200, 185, 255, .08) 55%, transparent 70%);
+/* ---------- hero flow: options light up light blue when hovered (the dot at the left of each option) */
+.ha .ha-node .ha-dot { transition: fill .35s ease; }
+.ha .ha-node:hover .ha-dot { fill: #8ecbff; }
+.ha .ha-node { cursor: default; }
+
+/* ---------- Career Hub pill: multicolour glow around the border on hover (cyan, blue, violet, pink) */
+.cta-career::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 999px; z-index: -2; pointer-events: none;
+  background: linear-gradient(90deg, #39e6ff, #4f7cff, #9b6bff, #ff6fc8, #39e6ff) 0 0 / 200% 100%;
+  filter: blur(12px); opacity: 0;
+  transition: opacity .7s cubic-bezier(.22, 1, .36, 1);
+  animation: cta-flow 6s linear infinite; /* colours slide smoothly along the border, nothing rotates */
 }
-.cursor-glow.on { opacity: 1; }
-@media (hover: none) { .cursor-glow { display: none; } }
+.cta-career:hover::before, .cta-career:focus-visible::before { opacity: .85; }
+@keyframes cta-flow { to { background-position: 200% 0; } }
+@media (prefers-reduced-motion: reduce) { .cta-career::before { animation: none; } }

@@ -1,4 +1,4 @@
-/* ProcureBest v13: text reveal, scroll reveal, binary-style text decode, cursor glow. No libraries. */
+/* ProcureBest: hero headline word reveal and scroll reveal. No libraries. */
 (function () {
   "use strict";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,41 +49,4 @@
     }
   }
 
-  // ------------------------------------------------------------ cursor glow: soft spotlight that trails the pointer
-  if (window.matchMedia("(hover: none)").matches) return;
-
-  const glow = document.createElement("div");
-  glow.className = "cursor-glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.appendChild(glow);
-
-  let tx = window.innerWidth / 2;
-  let ty = window.innerHeight / 2;
-  let x = tx;
-  let y = ty;
-  let running = false;
-  const ease = reduce ? 1 : 0.14; // 1 = snap to pointer; lower = smoother trail
-
-  function frame() {
-    x += (tx - x) * ease;
-    y += (ty - y) * ease;
-    glow.style.transform = "translate(" + x + "px, " + y + "px)";
-    if (Math.abs(tx - x) > 0.1 || Math.abs(ty - y) > 0.1) {
-      requestAnimationFrame(frame);
-    } else {
-      running = false;
-    }
-  }
-
-  window.addEventListener("pointermove", (e) => {
-    tx = e.clientX;
-    ty = e.clientY;
-    glow.classList.add("on");
-    if (!running) {
-      running = true;
-      requestAnimationFrame(frame);
-    }
-  }, { passive: true });
-
-  root.addEventListener("mouseleave", () => glow.classList.remove("on"));
 })();
